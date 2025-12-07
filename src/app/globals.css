@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+
+/* Dark mode variables */
+.dark {
+  --background: #0f172a;
+  --foreground: #f9fafb;
+  --card-bg: #1e293b;
+  --border-color: #374151;
+  --text-primary: #e2e8f0;
+  --text-secondary: #9ca3af;
+  color-scheme: dark;
+}
+
+/* Không tự động apply dark mode theo system preference */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Đảm bảo dark mode hoạt động */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+/* Force dark mode styles với CSS variables */
+html.dark [class*="bg-white"] {
+  background-color: var(--card-bg) !important;
+}
+
+html.dark [class*="bg-\\[#F0F2F5\\]"] {
+  background-color: var(--background) !important;
+}
+
+html.dark [class*="text-gray-800"],
+html.dark [class*="text-gray-700"] {
+  color: var(--text-primary) !important;
+}
+
+html.dark [class*="border-gray-100"] {
+  border-color: var(--border-color) !important;
+}
+
+/* Specific overrides cho các phần tử chính */
+html.dark .min-h-screen {
+  background-color: var(--background) !important;
+}
+
+html.dark main {
+  background-color: var(--background) !important;
+}
